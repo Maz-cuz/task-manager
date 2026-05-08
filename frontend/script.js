@@ -1,6 +1,8 @@
 // Your tasks array
 let tasks = [];
 
+const API_URL = 'https://task-manager-api.onrender.com/api/tasks';
+
 // DOM elements
 const taskInput = document.getElementById('taskInput');
 const dueDateInput = document.getElementById('dueDateInput');
