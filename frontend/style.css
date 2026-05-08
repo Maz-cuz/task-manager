@@ -1,0 +1,313 @@
+/* ============================================
+   TASK MANAGER — EXCEL INSPIRED THEME
+   Clean, organized, alternating rows, professional
+   ============================================ */
+
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #e9ecef;
+    padding: 24px;
+    min-height: 100vh;
+  }
+  
+  /* Main container — like an Excel sheet */
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #d4d4d4;
+  }
+  
+  /* Header / Title bar — Excel ribbon style */
+  h1 {
+    background: #2c5f8a;
+    color: white;
+    padding: 16px 24px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin: 0;
+    border-bottom: 2px solid #1e405e;
+  }
+  
+  /* ========== ADD TASK FORM (Excel toolbar) ========== */
+  .add-task {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 24px;
+    background: #f8f9fc;
+    border-bottom: 1px solid #dadce0;
+  }
+  
+  #taskInput {
+    flex: 2;
+    min-width: 200px;
+    padding: 10px 14px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  
+  #taskInput:focus {
+    outline: none;
+    border-color: #2c5f8a;
+    box-shadow: 0 0 0 2px rgba(44, 95, 138, 0.2);
+  }
+  
+  #dueDateInput, #categorySelect {
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    background: white;
+  }
+  
+  #addBtn {
+    background: #2c5f8a;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  #addBtn:hover {
+    background: #1e405e;
+  }
+  
+  /* ========== FILTER BUTTONS (Excel filter row) ========== */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e6e9;
+  }
+  
+  .filter-btn {
+    background: #f1f3f4;
+    border: 1px solid #dadce0;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #3c4043;
+  }
+  
+  .filter-btn:hover {
+    background: #e2e6ea;
+    border-color: #bdc1c6;
+  }
+  
+  .filter-btn.active {
+    background: #2c5f8a;
+    border-color: #2c5f8a;
+    color: white;
+  }
+  
+  /* ========== STATS BAR (Excel status bar) ========== */
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px 24px;
+    background: #f4f5f7;
+    border-bottom: 1px solid #dadce0;
+  }
+  
+  .stat-card {
+    background: white;
+    padding: 8px 20px;
+    border-radius: 6px;
+    border: 1px solid #e0e4e8;
+    min-width: 100px;
+    text-align: center;
+  }
+  
+  .stat-number {
+    display: block;
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c5f8a;
+    line-height: 1.2;
+  }
+  
+  .stat-label {
+    font-size: 11px;
+    color: #5f6368;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+  
+  /* ========== TASK LIST — EXCEL GRID STYLE ========== */
+  #taskList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Excel column headers */
+  #taskList::before {
+    content: "Task Name ⬇️                       Category          Due Date";
+    display: block;
+    padding: 12px 24px;
+    background: #eef2f5;
+    color: #3c4043;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    border-bottom: 2px solid #dadce0;
+    text-transform: uppercase;
+  }
+  
+  /* Individual task rows */
+  .task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid #eceff3;
+    transition: background 0.1s ease;
+  }
+  
+  /* Alternating row colors (Excel style) */
+  .task-item:nth-child(even) {
+    background-color: #fcfcfc;
+  }
+  
+  .task-item:nth-child(odd) {
+    background-color: #ffffff;
+  }
+  
+  .task-item:hover {
+    background-color: #e8f0fe !important;
+    cursor: pointer;
+  }
+  
+  /* Task content area — flex to align like columns */
+  .task-content {
+    flex: 3;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  
+  /* Task text column */
+  .task-text {
+    flex: 2;
+    font-size: 14px;
+    font-weight: 500;
+    color: #202124;
+    cursor: pointer;
+    word-break: break-word;
+  }
+  
+  /* Category badge column */
+  .task-category {
+    flex: 1;
+    background: #eef2f5;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+    width: fit-content;
+    color: #1e4663;
+  }
+  
+  /* Due date column */
+  .task-due {
+    flex: 1;
+    font-size: 12px;
+    color: #5f6368;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .task-due.overdue {
+    color: #d93025;
+    font-weight: 700;
+  }
+  
+  /* Delete button */
+  .delete-btn {
+    background: #fff;
+    border: 1px solid #dadce0;
+    padding: 6px 14px;
+    border-radius: 4px;
+    color: #d93025;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .delete-btn:hover {
+    background: #d93025;
+    color: white;
+    border-color: #d93025;
+  }
+  
+  /* Completed tasks styling */
+  .task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #9aa0a6;
+  }
+  
+  /* Empty state */
+  #taskList li:only-child[style*="text-align:center"] {
+    text-align: center;
+    padding: 40px !important;
+    color: #9aa0a6;
+    background: #fafbfc;
+  }
+  
+  /* Responsive */
+  @media (max-width: 700px) {
+    body {
+      padding: 12px;
+    }
+    
+    .task-content {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    
+    #taskList::before {
+      display: none;
+    }
+    
+    .stats-bar {
+      gap: 8px;
+    }
+    
+    .stat-card {
+      min-width: 70px;
+      padding: 6px 12px;
+    }
+    
+    .stat-number {
+      font-size: 20px;
+    }
+  }

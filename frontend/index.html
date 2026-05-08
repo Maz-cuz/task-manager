@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="Full-stack task manager with due dates, categories, and live stats">
+  <title>Task Manager | Full-Stack Ready</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📋 Task Manager</h1>
+    
+    <!-- Add Task Form -->
+    <div class="add-task">
+      <input type="text" id="taskInput" placeholder="Enter a task..." autocomplete="off">
+      <input type="date" id="dueDateInput">
+      <select id="categorySelect">
+        <option value="Work">💼 Work</option>
+        <option value="Personal">🏠 Personal</option>
+        <option value="Shopping">🛒 Shopping</option>
+      </select>
+      <button id="addBtn">+ Add Task</button>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+      <button class="filter-btn" data-filter="Work">💼 Work</button>
+      <button class="filter-btn" data-filter="Personal">🏠 Personal</button>
+      <button class="filter-btn" data-filter="Shopping">🛒 Shopping</button>
+    </div>
+
+    <!-- Stats Bar (View Meta) -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-card">
+        <span class="stat-number" id="totalCount">0</span>
+        <span class="stat-label">Total Tasks</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="completedCount">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="pendingCount">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="overdueCount">0</span>
+        <span class="stat-label">Overdue</span>
+      </div>
+      <div class="stat-card" id="categoryStats">
+        <span class="stat-number" style="font-size:14px;">📊</span>
+        <span class="stat-label">💼 0 | 🏠 0 | 🛒 0</span>
+      </div>
+    </div>
+
+    <!-- Task List -->
+    <ul id="taskList"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
